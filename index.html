@@ -1,0 +1,86 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Recaudación</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 2em;
+      background: #f8f5f0;
+    }
+    h1 {
+      margin-bottom: 1em;
+    }
+    .barra {
+      width: 100%;
+      max-width: 500px;
+      background-color: #e0e0e0;
+      border-radius: 25px;
+      overflow: hidden;
+      margin: 1em auto;
+    }
+    .progreso {
+      height: 30px;
+      background-color: #4caf50;
+      width: 0%;
+      color: white;
+      line-height: 30px;
+      font-weight: bold;
+    }
+    input[type="number"] {
+      padding: 0.5em;
+      font-size: 1em;
+      margin-top: 1em;
+    }
+    button {
+      padding: 0.5em 1em;
+      font-size: 1em;
+      margin-left: 1em;
+      cursor: pointer;
+    }
+    .monto {
+      margin-top: 1em;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Campaña solidaria: ¡Ayudanos a llegar a $370.000!</h1>
+
+  <div class="barra">
+    <div class="progreso" id="progreso">0%</div>
+  </div>
+
+  <div>
+    <label for="recaudado">Ingresá el monto recaudado ($):</label><br>
+    <input type="number" id="recaudado" placeholder="0">
+    <button onclick="actualizarProgreso()">Actualizar</button>
+  </div>
+
+  <div class="monto" id="textoMonto">
+    Recaudado: $0 / Faltan: $370.000
+  </div>
+
+  <script>
+    const objetivo = 370000;
+
+    function actualizarProgreso() {
+      const input = document.getElementById('recaudado');
+      const progreso = document.getElementById('progreso');
+      const texto = document.getElementById('textoMonto');
+
+      let recaudado = parseInt(input.value) || 0;
+      if (recaudado > objetivo) recaudado = objetivo;
+
+      const porcentaje = (recaudado / objetivo) * 100;
+      progreso.style.width = porcentaje + '%';
+      progreso.textContent = Math.round(porcentaje) + '%';
+
+      texto.textContent = `Recaudado: $${recaudado.toLocaleString()} / Faltan: $${(objetivo - recaudado).toLocaleString()}`;
+    }
+  </script>
+</body>
+</html>
